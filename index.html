@@ -257,6 +257,15 @@ foot,.foot{display:block;padding-block:36px 56px;color:var(--mute);font-size:13.
 .cred li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .about .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn-lattes{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.xml-drop{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;margin:18px 0}
+.xml-drop.drag{border-color:var(--accent);background:var(--accent-soft)}
+.laudo{border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.laudo h4{margin:0 0 6px;font-size:20px}
+.laudo .score{font-size:40px;font-weight:700;letter-spacing:-.02em}
+.laudo ul{margin:12px 0;padding-left:20px}
+.laudo li{margin:6px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;margin-right:6px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.warn{background:var(--warn-soft);color:var(--warn)} .tag.bad{background:var(--bad-soft);color:var(--bad)}
 </style>
 
 </head>
@@ -308,7 +317,7 @@ foot,.foot{display:block;padding-block:36px 56px;color:var(--mute);font-size:13.
     <div class="sec-head">
       <div class="eyebrow">Ferramentas gratuitas</div>
       <h2>Faça uma primeira leitura do seu fiscal agora</h2>
-      <p>Quatro ferramentas que rodam no seu navegador. Nenhuma resposta é enviada para a gente.</p>
+      <p>Seis ferramentas que rodam no seu navegador. Nenhuma resposta — e nenhum XML — é enviada para a gente.</p>
     </div>
 
     <div class="bench">
@@ -319,6 +328,10 @@ foot,.foot{display:block;padding-block:36px 56px;color:var(--mute);font-size:13.
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><circle cx="7.5" cy="7.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></svg>Preço de equilíbrio</button>
         <button class="tab" role="tab" id="tab-checklist" data-tab="checklist" aria-selected="false" aria-controls="p-checklist" tabindex="-1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Fechamento mensal</button>
+        <button class="tab" role="tab" id="tab-preco2027" data-tab="preco2027" aria-selected="false" aria-controls="p-preco2027" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 7.5c0-1.7 2.2-2.5 5-2.5s5 .8 5 2.5-2 2.3-5 3-5 1.3-5 3 2.2 2.5 5 2.5 5-.8 5-2.5"/></svg>Preço 2027</button>
+        <button class="tab" role="tab" id="tab-xml" data-tab="xml" aria-selected="false" aria-controls="p-xml" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>Validador XML</button>
         <button class="tab" role="tab" id="tab-reforma" data-tab="reforma" aria-selected="false" aria-controls="p-reforma" tabindex="-1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h1M12 12h1M15.5 12h0M8.5 16h1M12 16h1M15.5 16h0"/></svg>Reforma tributária</button>
       </div>
@@ -368,6 +381,41 @@ foot,.foot{display:block;padding-block:36px 56px;color:var(--mute);font-size:13.
         <div id="cl-list"></div>
         <div class="done" id="cl-done">Fechamento conferido. Arquive o recibo e os relatórios desta competência.</div>
         <div class="cl-foot"><span class="ex" id="cl-ex">Exemplo: as etapas 1 e 2 já vêm marcadas. Toque para ajustar ou reinicie.</span><button class="linkbtn" id="cl-reset" type="button" style="margin-top:0">Reiniciar checklist</button></div>
+      </div>
+
+      <!-- PREÇO 2027 -->
+      <div class="panel" role="tabpanel" id="p-preco2027" aria-labelledby="tab-preco2027" hidden>
+        <div class="panel-head"><h3>Quanto fica seu preço em 2027?</h3><p>Os estados vão incluir CBS e IBS na base do ICMS a partir de 01/01/2027. Compare os dois cenários com o mesmo líquido para o vendedor.</p></div>
+        <div class="calc">
+          <div class="fields">
+            <div class="field full"><label for="p27-liquido">Líquido que sobra para o vendedor</label>
+              <div class="inp"><span>R$</span><input id="p27-liquido" inputmode="decimal" autocomplete="off" value="81,00"></div></div>
+            <div class="field"><label for="p27-icms">ICMS (por dentro)</label>
+              <div class="inp"><input class="plain" id="p27-icms" inputmode="decimal" autocomplete="off" value="19"><span>%</span></div></div>
+            <div class="field"><label for="p27-cbs">CBS (por fora)</label>
+              <div class="inp"><input class="plain" id="p27-cbs" inputmode="decimal" autocomplete="off" value="10,40"><span>%</span></div>
+              <small>Alíquota de referência 2027: 10,5% no total com o IBS.</small></div>
+            <div class="field"><label for="p27-ibs">IBS (por fora)</label>
+              <div class="inp"><input class="plain" id="p27-ibs" inputmode="decimal" autocomplete="off" value="0,10"><span>%</span></div>
+              <small>0,05% estadual + 0,05% municipal em 2027.</small></div>
+          </div>
+          <div class="out" id="p27-out" aria-live="polite"></div>
+        </div>
+        <div class="res-cta"><a class="btn btn-dark" id="p27-wa" href="#" target="_blank" rel="noopener">Quero precificar 2027 com segurança</a></div>
+        <p class="disc">Simulação didática. Cenário A: CBS/IBS fora da base do ICMS (tese defendida, LC 214/2025, art. 12, § 2º, V). Cenário B: CBS/IBS dentro do valor da operação para fins de ICMS (tese dos fiscos estaduais, LC 87/1996, art. 13; em Goiás, Pareceres nº 305/2025 e nº 173/2026). Não considera créditos, alíquotas reduzidas nem regimes específicos. Não substitui a análise do seu caso.</p>
+      </div>
+
+      <!-- VALIDADOR XML -->
+      <div class="panel" role="tabpanel" id="p-xml" aria-labelledby="tab-xml" hidden>
+        <div class="panel-head"><h3>Validador de XML da reforma tributária</h3><p>Suba o XML de uma NF-e ou NFC-e e receba um laudo dos campos de IBS e CBS: presença, CST, cClassTrib, bases, alíquotas e conferência dos valores item a item.</p></div>
+        <div class="note-box"><b>Seu XML não sai do seu aparelho.</b>A leitura é feita aqui, no seu navegador. Nenhum arquivo é enviado para a JBS.</div>
+        <div class="xml-drop" id="xml-drop">
+          <p><b>Arraste o XML aqui</b> ou</p>
+          <label class="btn btn-gold" for="xml-file" style="cursor:pointer">Escolher arquivo XML</label>
+          <input type="file" id="xml-file" accept=".xml,text/xml,application/xml" hidden>
+          <p class="disc" style="margin-top:12px">Gratuito para 1 nota. A validação da base completa — todas as notas do mês, cruzadas com SPED e cadastro — é um serviço da JBS.</p>
+        </div>
+        <div id="xml-out" aria-live="polite"></div>
       </div>
 
       <!-- REFORMA -->
@@ -527,7 +575,7 @@ foot,.foot{display:block;padding-block:36px 56px;color:var(--mute);font-size:13.
   document.querySelectorAll('[data-open]').forEach(function(a){
     a.addEventListener('click', function(){ show(a.getAttribute('data-open')); });
   });
-  try{ var h = (location.hash || '').slice(1); if(h === 'diagnostico' || h === 'calculadora' || h === 'checklist' || h === 'reforma'){ show(h); } }catch(e){}
+  try{ var h = (location.hash || '').slice(1); if(h === 'diagnostico' || h === 'calculadora' || h === 'checklist' || h === 'reforma' || h === 'preco2027' || h === 'xml'){ show(h); } }catch(e){}
 
   // ---- Diagnóstico ----
   var AREAS = {
@@ -776,6 +824,114 @@ foot,.foot{display:block;padding-block:36px 56px;color:var(--mute);font-size:13.
   $('cl-comp').addEventListener('input', function(e){ st.comp = e.target.value; saveCl(); });
   $('cl-reset').addEventListener('click', function(){ st = {comp: st.comp, done: CL.map(function(){ return false; }), touched:true}; store.set(KEY, JSON.stringify(st)); renderCl(); });
   renderCl();
+  // ---- Preço 2027 ----
+  function num(id){ var v=($(id).value||'').replace(/\./g,'').replace(',','.'); var n=parseFloat(v); return isNaN(n)?0:n; }
+  var brl2=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+  function calcP27(){
+    var L=num('p27-liquido'), ic=num('p27-icms')/100, cb=num('p27-cbs')/100, ib=num('p27-ibs')/100;
+    var out=$('p27-out');
+    if(L<=0||ic>=1){ out.innerHTML='<p>Informe um líquido maior que zero e ICMS menor que 100%.</p>'; return; }
+    // A: preco = L/(1-ic) + (cb+ib)*L/(1-ic)... base CBS = preco sem ICMS = L/(1-ic)? liquido = base - icms? modelo do exemplo: base=100, icms=19, liquido=81
+    var baseA=L/(1-ic), icmsA=baseA*ic, cbsA=L*cb, ibsA=L*ib, totA=baseA+cbsA+ibsA; // base CBS/IBS = preço sem ICMS = líquido
+    // B: gross-up circular preco = L/(1-ic-(cb+ib)*(1-ic))
+    var den=1-ic-(cb+ib)*(1-ic);
+    if(den<=0){ out.innerHTML='<p>Alíquotas altas demais para fechar a conta.</p>'; return; }
+    var totB=L/den, icmsB=totB*ic, baseB=totB-icmsB, cbsB=baseB*cb, ibsB=baseB*ib;
+    function linha(r,v){ return '<div style="display:flex;justify-content:space-between;padding:4px 0"><span>'+r+'</span><b>'+brl2.format(v)+'</b></div>'; }
+    out.innerHTML=
+      '<h4 style="margin:0 0 8px">A — CBS/IBS fora da base do ICMS</h4>'+
+      linha('Líquido do vendedor',L)+linha('ICMS',icmsA)+linha('CBS',cbsA)+linha('IBS',ibsA)+
+      '<div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;margin-top:6px"><span>Preço na etiqueta</span><b style="font-size:22px">'+brl2.format(totA)+'</b></div>'+
+      '<h4 style="margin:20px 0 8px">B — CBS/IBS dentro da base do ICMS (fiscos)</h4>'+
+      linha('Líquido do vendedor',L)+linha('ICMS',icmsB)+linha('CBS',cbsB)+linha('IBS',ibsB)+
+      '<div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;margin-top:6px"><span>Preço na etiqueta</span><b style="font-size:22px">'+brl2.format(totB)+'</b></div>'+
+      '<p style="margin-top:14px"><b>Diferença: '+brl2.format(totB-totA)+'</b> com o mesmo líquido — só pela base de cálculo.</p>';
+    $('p27-wa').href=wa('Olá! Usei a calculadora de preço 2027 da JBS: líquido de '+brl2.format(L)+' vai a '+brl2.format(totA)+' (tese defendida) ou '+brl2.format(totB)+' (tese dos fiscos). Quero precificar 2027 com segurança.');
+  }
+  ['p27-liquido','p27-icms','p27-cbs','p27-ibs'].forEach(function(id){ $(id).addEventListener('input',calcP27); });
+  calcP27();
+
+  // ---- Validador XML ----
+  function txt(el,tag){ var n=el?el.getElementsByTagName(tag)[0]:null; return n?n.textContent.trim():null; }
+  function flt(v){ var n=parseFloat(v); return isNaN(n)?null:n; }
+  function validarXML(xmlText,nome){
+    var out=$('xml-out');
+    var doc=new DOMParser().parseFromString(xmlText,'text/xml');
+    if(doc.getElementsByTagName('parsererror').length){ out.innerHTML='<div class="laudo"><h4>Não consegui ler esse arquivo</h4><p>Ele não parece um XML válido. Confira se é o XML autorizado da NF-e/NFC-e.</p></div>'; return; }
+    var inf=doc.getElementsByTagName('infNFe')[0];
+    if(!inf){ out.innerHTML='<div class="laudo"><h4>XML sem NF-e</h4><p>Não encontrei o grupo infNFe. Este validador é para NF-e e NFC-e (modelos 55 e 65).</p></div>'; return; }
+    var ide=inf.getElementsByTagName('ide')[0], emit=inf.getElementsByTagName('emit')[0];
+    var mod=txt(ide,'mod'), nNF=txt(ide,'nNF'), dh=txt(ide,'dhEmi')||txt(ide,'dEmi')||'';
+    var emitNome=txt(emit,'xNome')||'(emitente não identificado)';
+    var dets=Array.prototype.slice.call(inf.getElementsByTagName('det'));
+    var achados=[], ok=0, total=0;
+    function chk(cond,nivel,msg){ total++; if(cond){ok++;} else { achados.push({nivel:nivel,msg:msg}); } }
+    chk(mod==='55'||mod==='65','warn','Modelo '+mod+' — esperado 55 (NF-e) ou 65 (NFC-e).');
+    var ano=parseInt(dh.slice(0,4),10);
+    chk(ano>=2026,'warn','Emissão em '+dh.slice(0,10)+': os campos de IBS/CBS são exigidos nas notas a partir de 2026 (ano de testes) e a cobrança começa em 2027.');
+    var tot=inf.getElementsByTagName('total')[0];
+    var ibsTot=tot?tot.getElementsByTagName('IBSCBSTot')[0]:null;
+    chk(!!ibsTot,'bad','Total da nota sem o grupo IBSCBSTot — o sistema emissor não está totalizando IBS/CBS.');
+    var somaIBS=0,somaCBS=0,comGrupo=0;
+    dets.forEach(function(det,i){
+      var prod=det.getElementsByTagName('prod')[0];
+      var cProd=txt(prod,'cProd')||('item '+(i+1)), xProd=(txt(prod,'xProd')||'').slice(0,40);
+      var imp=det.getElementsByTagName('imposto')[0];
+      var g=imp?imp.getElementsByTagName('IBSCBS')[0]:null;
+      if(!g){ chk(false,'bad','Item '+(i+1)+' ('+cProd+' '+xProd+'): sem grupo IBSCBS — item fora da apuração do IBS/CBS.'); return; }
+      comGrupo++;
+      var cst=txt(g,'CST'), cct=txt(g,'cClassTrib');
+      chk(!!cst&&/^\d{3}$/.test(cst),'bad','Item '+(i+1)+' ('+cProd+'): CST do IBS/CBS ausente ou inválido ('+(cst||'vazio')+').');
+      chk(!!cct&&/^\d{6}$/.test(cct),'bad','Item '+(i+1)+' ('+cProd+'): cClassTrib ausente ou inválido ('+(cct||'vazio')+') — são 6 dígitos e definem alíquota e redução.');
+      var gg=g.getElementsByTagName('gIBSCBS')[0];
+      if(!gg){ chk(false,'warn','Item '+(i+1)+' ('+cProd+'): sem gIBSCBS (valores) — pode ser CST de não incidência, confira se é o caso.'); return; }
+      var vBC=flt(txt(gg,'vBC')), pUF=flt(txt(gg,'pIBSUF')), pMun=flt(txt(gg,'pIBSMun')), pCBS=flt(txt(gg,'pCBS'));
+      var vIBS=flt(txt(gg,'vIBS')), vCBS=flt(txt(gg,'vCBS'));
+      chk(vBC!==null&&vBC>0,'bad','Item '+(i+1)+' ('+cProd+'): base de cálculo do IBS/CBS (vBC) ausente ou zerada.');
+      if(vBC!==null&&pUF!==null&&pMun!==null&&vIBS!==null){
+        var esp=vBC*(pUF+pMun)/100;
+        chk(Math.abs(esp-vIBS)<=0.02,'warn','Item '+(i+1)+' ('+cProd+'): vIBS '+brl2.format(vIBS)+' não fecha com vBC × (pIBSUF+pIBSMun) = '+brl2.format(esp)+'.');
+        somaIBS+=vIBS;
+      }
+      if(vBC!==null&&pCBS!==null&&vCBS!==null){
+        var esp2=vBC*pCBS/100;
+        chk(Math.abs(esp2-vCBS)<=0.02,'warn','Item '+(i+1)+' ('+cProd+'): vCBS '+brl2.format(vCBS)+' não fecha com vBC × pCBS = '+brl2.format(esp2)+'.');
+        somaCBS+=vCBS;
+      }
+      // ICMS na base? compara vBC com vProd
+      var vProd=flt(txt(prod,'vProd'));
+      var icms=imp?imp.getElementsByTagName('ICMS')[0]:null;
+      var vICMS=icms?flt(txt(icms,'vICMS')):null;
+      if(vBC!==null&&vProd!==null&&vICMS!==null&&vICMS>0){
+        chk(vBC<=vProd+0.02,'warn','Item '+(i+1)+' ('+cProd+'): vBC do IBS/CBS ('+brl2.format(vBC)+') maior que o valor do produto — confira se o ICMS não entrou na base (LC 214/2025, art. 12, § 2º, V).');
+      }
+    });
+    chk(comGrupo===dets.length,'bad',comGrupo+' de '+dets.length+' itens com grupo IBSCBS.');
+    if(ibsTot){
+      var vIBSTot=flt(txt(ibsTot,'vIBS')), vCBSTot=flt(txt(ibsTot,'vCBS'));
+      if(vIBSTot!==null) chk(Math.abs(vIBSTot-somaIBS)<=0.05,'warn','Total vIBS '+brl2.format(vIBSTot)+' difere da soma dos itens '+brl2.format(somaIBS)+'.');
+      if(vCBSTot!==null) chk(Math.abs(vCBSTot-somaCBS)<=0.05,'warn','Total vCBS '+brl2.format(vCBSTot)+' difere da soma dos itens '+brl2.format(somaCBS)+'.');
+    }
+    var pct=total?Math.round(ok/total*100):0;
+    var nivel=pct>=90?'ok':pct>=60?'warn':'bad';
+    var nivelTxt=pct>=90?'Nota bem parametrizada':pct>=60?'Pontos de atenção':'Risco de rejeição/autuação';
+    var lista=achados.length?'<ul>'+achados.map(function(a){return '<li><span class="tag '+a.nivel+'">'+(a.nivel==='bad'?'Crítico':'Atenção')+'</span>'+a.msg+'</li>';}).join('')+'</ul>'
+      :'<p><span class="tag ok">OK</span>Nenhuma inconsistência encontrada nos campos de IBS/CBS desta nota.</p>';
+    var msg='Olá! Validei um XML no site da JBS (nota '+nNF+', '+dets.length+' itens) e o laudo deu '+pct+'% — '+nivelTxt.toLowerCase()+'. Quero validar a base completa das minhas notas.';
+    out.innerHTML='<div class="laudo"><h4>Laudo — NF-e '+nNF+' · '+emitNome+'</h4>'+
+      '<p>'+dets.length+' itens · emissão '+dh.slice(0,10)+' · arquivo '+nome+'</p>'+
+      '<div class="score">'+pct+'%</div><p><span class="tag '+nivel+'">'+nivelTxt+'</span>'+ok+' de '+total+' conferências aprovadas</p>'+
+      lista+
+      '<p class="disc">Laudo automático de 1 nota, rodado no seu navegador. Não valida assinatura, autorização na SEFAZ, NCM nem a alíquota correta de cada produto — isso exige cruzar cadastro, SPED e a base completa de notas.</p>'+
+      '<div class="res-cta"><a class="btn btn-dark" href="'+wa(msg)+'" target="_blank" rel="noopener">Validar minha base completa</a></div></div>';
+  }
+  var drop=$('xml-drop'), fileInp=$('xml-file');
+  function lerArquivo(f){ if(!f) return; var r=new FileReader(); r.onload=function(){ validarXML(String(r.result),f.name); }; r.readAsText(f); }
+  fileInp.addEventListener('change',function(){ lerArquivo(fileInp.files[0]); });
+  ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add('drag'); }); });
+  ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove('drag'); }); });
+  drop.addEventListener('drop',function(e){ lerArquivo(e.dataTransfer.files[0]); });
+
 })();
 </script>
 </body>
