@@ -825,10 +825,10 @@ foot,.foot{display:block;padding-block:36px 56px;color:var(--mute);font-size:13.
   $('cl-reset').addEventListener('click', function(){ st = {comp: st.comp, done: CL.map(function(){ return false; }), touched:true}; store.set(KEY, JSON.stringify(st)); renderCl(); });
   renderCl();
   // ---- Preço 2027 ----
-  function num(id){ var v=($(id).value||'').replace(/\./g,'').replace(',','.'); var n=parseFloat(v); return isNaN(n)?0:n; }
+  function numId(id){ var el=$(id); var v=((el&&el.value)||'').replace(/\./g,'').replace(',','.'); var n=parseFloat(v); return isNaN(n)?0:n; }
   var brl2=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
   function calcP27(){
-    var L=num('p27-liquido'), ic=num('p27-icms')/100, cb=num('p27-cbs')/100, ib=num('p27-ibs')/100;
+    var L=numId('p27-liquido'), ic=numId('p27-icms')/100, cb=numId('p27-cbs')/100, ib=numId('p27-ibs')/100;
     var out=$('p27-out');
     if(L<=0||ic>=1){ out.innerHTML='<p>Informe um líquido maior que zero e ICMS menor que 100%.</p>'; return; }
     // A: preco = L/(1-ic) + (cb+ib)*L/(1-ic)... base CBS = preco sem ICMS = L/(1-ic)? liquido = base - icms? modelo do exemplo: base=100, icms=19, liquido=81
@@ -957,7 +957,7 @@ foot,.foot{display:block;padding-block:36px 56px;color:var(--mute);font-size:13.
       '<div class="res-cta"><a class="btn btn-dark" href="'+wa(msg)+'" target="_blank" rel="noopener">Validar minha base completa</a></div></div>';
   }
   var drop=$('xml-drop'), fileInp=$('xml-file');
-  function lerArquivo(f){ if(!f) return; var r=new FileReader(); r.onload=function(){ validarXML(String(r.result),f.name); }; r.readAsText(f); }
+  function lerArquivo(f){ if(!f) return; var r=new FileReader(); r.onload=function(){ try{ validarXML(String(r.result),f.name); } catch(e){ $('xml-out').innerHTML='<div class="laudo"><h4>Erro ao validar</h4><p>Algo quebrou ao ler esse arquivo ('+e.message+'). Tente outro XML ou chame a JBS no WhatsApp.</p></div>'; } }; r.onerror=function(){ $('xml-out').innerHTML='<div class="laudo"><h4>Não consegui ler o arquivo</h4><p>Tente selecionar o XML de novo.</p></div>'; }; r.readAsText(f); }
   fileInp.addEventListener('change',function(){ lerArquivo(fileInp.files[0]); });
   ['dragenter','dragover'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.add('drag'); }); });
   ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){ e.preventDefault(); drop.classList.remove('drag'); }); });
